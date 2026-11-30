@@ -105,20 +105,6 @@ def fetch_user_profile() -> tuple[str, int, int, int]:
     return owner_id, followers, total_repos, stars
 
 
-def fetch_contributed_repos_count() -> int:
-    """Count non-owned repositories contributed to by the user."""
-    query = """
-    query($login: String!) {
-      user(login: $login) {
-        repositoriesContributedTo(first: 1, contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]) {
-          totalCount
-        }
-      }
-    }"""
-    data = graphql_request(query, {"login": USER_NAME})["user"]
-    return int(data["repositoriesContributedTo"]["totalCount"])
-
-
 def fetch_non_fork_repos() -> list[tuple[str, int]]:
     """Return [(nameWithOwner, default_branch_commit_count)] excluding forks."""
     query = """
@@ -266,7 +252,6 @@ def update_svg(
     filename: str,
     age_text: str,
     repos: int,
-    contrib: int,
     stars: int,
     commits: int,
     followers: int,
@@ -279,7 +264,6 @@ def update_svg(
     root = tree.getroot()
 
     repo_s = f"{repos:,}"
-    contrib_s = f"{contrib:,}"
     star_s = f"{stars:,}"
     commit_s = f"{commits:,}"
     follower_s = f"{followers:,}"
@@ -290,10 +274,8 @@ def update_svg(
     set_svg_text(root, "age_data", age_text)
     set_svg_text(root, "age_data_dots", make_dots(len(age_text), AGE_SLOT))
 
-    repo_occupied = len(repo_s) + len(" {Contributed: ") + len(contrib_s) + len("}")
     set_svg_text(root, "repo_data", repo_s)
-    set_svg_text(root, "contrib_data", contrib_s)
-    set_svg_text(root, "repo_data_dots", make_dots(repo_occupied, REPO_SLOT))
+    set_svg_text(root, "repo_data_dots", make_dots(len(repo_s), REPO_SLOT))
 
     set_svg_text(root, "star_data", star_s)
     set_svg_text(root, "star_data_dots", make_dots(len(star_s), STAR_SLOT))
@@ -316,7 +298,6 @@ def update_svg(
 def main() -> None:
     age_text = compute_uptime(BIRTHDAY)
     owner_id, followers, repos_count, stars = fetch_user_profile()
-    contributed = fetch_contributed_repos_count()
     non_forks = fetch_non_fork_repos()
     loc_add, loc_del, loc_net, total_commits = update_cache_and_sum_loc(non_forks, owner_id)
 
@@ -325,7 +306,6 @@ def main() -> None:
             svg_file,
             age_text=age_text,
             repos=repos_count,
-            contrib=contributed,
             stars=stars,
             commits=total_commits,
             followers=followers,
@@ -334,7 +314,7 @@ def main() -> None:
             loc_net=loc_net,
         )
     print(
-        f"Updated SVGs: repos={repos_count} contrib={contributed} stars={stars} "
+        f"Updated SVGs: repos={repos_count} stars={stars} "
         f"commits={total_commits} followers={followers} loc={loc_net:,} (+{loc_add:,}/-{loc_del:,})"
     )
 
