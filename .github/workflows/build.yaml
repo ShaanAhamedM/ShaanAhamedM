@@ -5,8 +5,15 @@ on:
     branches:
       - main
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "30 18 * * *" # 00:00 IST
+    - cron: "30 19 * * *" # 01:00 IST backup
+    - cron: "0 4 * * *"   # 09:30 IST
+    - cron: "0 12 * * *"  # 17:30 IST
   workflow_dispatch:
+
+concurrency:
+  group: readme-build
+  cancel-in-progress: false
 
 permissions:
   contents: write

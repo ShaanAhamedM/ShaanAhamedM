@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 USER_NAME = os.environ.get("USER_NAME", "ShaanAhamedM")
 TOKEN = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN", "")
 BIRTHDAY = datetime.date(2006, 12, 6)
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 CACHE_DIR = "cache"
 CACHE_COMMENTS = 4
 
@@ -29,9 +30,9 @@ def format_plural(unit: int) -> str:
 
 
 def compute_uptime(birthday: datetime.date, today: datetime.date | None = None) -> str:
-    """Compute exact years, months, days elapsed since birthday."""
+    """Compute exact years, months, days elapsed since birthday (in IST)."""
     if today is None:
-        today = datetime.date.today()
+        today = datetime.datetime.now(IST).date()
     years = today.year - birthday.year
     months = today.month - birthday.month
     days = today.day - birthday.day
