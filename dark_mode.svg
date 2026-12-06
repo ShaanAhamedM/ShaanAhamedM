@@ -42,7 +42,7 @@ text, tspan {white-space: pre;}
 <text x="445" y="32" fill="#c9d1d9">
 <tspan x="445" y="32">shaan@mac</tspan> -———————————————————————————————————————————————————————
 <tspan x="445" y="52" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ....................................... </tspan><tspan class="value">Windows 11, macOS</tspan>
-<tspan x="445" y="72" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ........................ </tspan><tspan class="value" id="age_data">20 years, 0 months, 0 days 🎂</tspan>
+<tspan x="445" y="72" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ........................... </tspan><tspan class="value" id="age_data">20 years, 0 months, 1 day</tspan>
 <tspan x="445" y="92" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">Visual Studio, Jupyter Notebook</tspan>
 <tspan x="445" y="112" class="cc">. </tspan>
 <tspan x="445" y="132" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .... </tspan><tspan class="value">Swift, Python, TypeScript, Kotlin</tspan>
